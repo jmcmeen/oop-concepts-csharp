@@ -46,4 +46,15 @@ To view class diagram files, you will need the Class Desginer under Get Tools an
 - [W3Schools C# Tutorial](https://www.w3schools.com/cs/index.php)
 
 This repository is constantly evolving, so please check back often or give it a star. If you have any 
-suggestions for additions or modifications, please contact me [here](johnmcmeen@gmail.com).
+suggestions for additions or modifications, please contact me [here](mailto:johnmcmeen@gmail.com).
+
+## License
+
+[MIT](LICENSE). Use these examples however you like, in class or anywhere else.
+
+A few pieces come from elsewhere and keep their own notices:
+
+- `Forms/AsyncAwait`: adapted from Grant Winney's [Surviving-WinForms](https://github.com/grantwinney/Surviving-WinForms), MIT License, Copyright (c) 2021 Grant Winney.
+- `Forms/WavPlayer/WavPlayerForm.cs`: adapted from Microsoft's [`SoundPlayer` example](https://learn.microsoft.com/en-us/dotnet/api/system.media.soundplayer), MIT License, Copyright (c) Microsoft Corporation.
+- `11-2-ModelViewPresenter`: structure adapted from [mrts/winforms-mvp](https://github.com/mrts/winforms-mvp).
+- `LabUtils/Cards/images`: Byron Knoll's [Vector Playing Cards](https://code.google.com/archive/p/vector-playing-cards/), public domain.
