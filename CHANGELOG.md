@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-11-29
+
 ### Added
 
 - `14-1-UnitTesting` and `14-1-UnitTesting.Tests`: unit testing with xUnit (arrange/act/assert, `[Fact]`, `[Theory]` with `[InlineData]`, `Assert.Throws`, testing boundaries). CI runs the tests.
