@@ -11,7 +11,7 @@ namespace _08_8_IEnumerable
         //public auto-implemented property
         public string Name { get; set; }
 
-        private List<string> _songs = new List<string>();
+        private readonly List<string> _songs = new List<string>();
 
         /// <summary>
         /// Parameterized constructor
@@ -38,9 +38,11 @@ namespace _08_8_IEnumerable
         /// <returns>An enumerator over the songs</returns>
         public IEnumerator<string> GetEnumerator()
         {
-            for (int i = 0; i < _songs.Count; i++)
+            //looping over the List with foreach keeps its safety check: if the playlist is
+            //changed in the middle of a foreach, the loop throws instead of going wrong quietly
+            foreach (string song in _songs)
             {
-                yield return _songs[i];
+                yield return song;
             }
         }
 
@@ -60,12 +62,12 @@ namespace _08_8_IEnumerable
         /// <returns>The songs, shuffled</returns>
         public IEnumerable<string> Shuffled()
         {
+            //the copy is made when the loop starts, not when Shuffled is called
             List<string> copy = new List<string>(_songs);
-            Random random = new Random();
 
             while (copy.Count > 0)
             {
-                int index = random.Next(copy.Count);
+                int index = Random.Shared.Next(copy.Count);
                 yield return copy[index];
                 copy.RemoveAt(index);
             }

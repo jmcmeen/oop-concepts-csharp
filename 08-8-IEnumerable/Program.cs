@@ -10,7 +10,8 @@
         /// </summary>
         static void Main()
         {
-            //foreach works on arrays and Lists because they implement IEnumerable<T>.
+            //foreach works on arrays and Lists because they have a GetEnumerator method,
+            //which the IEnumerable<T> interface guarantees.
             //If our own class implements it too, foreach (and LINQ) work on it as well.
 
             /*------------------a class that works with foreach-------------------*/
@@ -19,6 +20,7 @@
             playlist.Add("Song B");
             playlist.Add("Song C");
 
+            Console.WriteLine($"Playlist: {playlist.Name}");
             foreach (string song in playlist)
             {
                 Console.WriteLine($"playing {song}");
