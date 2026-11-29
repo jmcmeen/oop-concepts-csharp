@@ -2,9 +2,12 @@
 {
     /// <summary>
     /// Models a log file that keeps a file open while it is in use, and closes it
-    /// when it is disposed
+    /// when it is disposed.
+    /// It is sealed (no class can inherit from it), which keeps Dispose simple. A class
+    /// that others can inherit from uses the longer Dispose(bool) pattern instead, so
+    /// derived classes can release their own resources too.
     /// </summary>
-    internal class LogFile : IDisposable
+    internal sealed class LogFile : IDisposable
     {
         private StreamWriter _writer;
         private bool _disposed = false;

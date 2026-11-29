@@ -5,8 +5,8 @@
     /// </summary>
     public class Pencil : WritingTool
     {
-        private const int _MAX_SHARPNESS = 3;
-        private int _sharpness = _MAX_SHARPNESS;
+        private const int MAX_SHARPNESS = 3;
+        private int _sharpness = MAX_SHARPNESS;
 
         /// <summary>
         /// Parameterized constructor
@@ -38,7 +38,7 @@
         /// </summary>
         public void Sharpen()
         {
-            _sharpness = _MAX_SHARPNESS;
+            _sharpness = MAX_SHARPNESS;
             Console.WriteLine("[pencil] grind grind... sharp again!");
         }
     }

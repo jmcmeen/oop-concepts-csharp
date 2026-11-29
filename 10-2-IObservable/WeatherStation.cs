@@ -5,10 +5,22 @@
     /// </summary>
     internal class WeatherStation : IObservable<double>
     {
-        private const double _LOWEST_POSSIBLE = -273.15;
+        private const double LOWEST_POSSIBLE = -273.15;
 
         //the observers currently subscribed
         private List<IObserver<double>> _observers = new List<IObserver<double>>();
+
+        //public auto-implemented property
+        public string Name { get; }
+
+        /// <summary>
+        /// Parameterized constructor
+        /// </summary>
+        /// <param name="name">The station's name</param>
+        public WeatherStation(string name)
+        {
+            Name = name;
+        }
 
         /// <summary>
         /// Subscribes an observer to temperature readings. This is the one method
@@ -27,25 +39,32 @@
         }
 
         /// <summary>
-        /// Sends a temperature reading to every observer, or an error if the reading
-        /// is impossible
+        /// Sends a temperature reading to every observer. An impossible reading means the
+        /// sensor is broken, so the observers get an error instead and the stream ends.
         /// </summary>
         /// <param name="celsius">The temperature in degrees Celsius</param>
         public void Report(double celsius)
         {
-            Console.WriteLine($"Station reports {celsius} C");
+            Console.WriteLine($"{Name} reports {celsius} C");
 
-            //loop over a copy, in case an observer unsubscribes while we're notifying
+            if (celsius < LOWEST_POSSIBLE)
+            {
+                Exception error = new ArgumentOutOfRangeException(nameof(celsius), "colder than absolute zero");
+
+                //loop over a copy, in case an observer unsubscribes while we're notifying
+                foreach (IObserver<double> observer in _observers.ToList())
+                {
+                    observer.OnError(error);
+                }
+
+                //OnError ends the stream, so the station forgets its observers
+                _observers.Clear();
+                return;
+            }
+
             foreach (IObserver<double> observer in _observers.ToList())
             {
-                if (celsius < _LOWEST_POSSIBLE)
-                {
-                    observer.OnError(new ArgumentOutOfRangeException(nameof(celsius), "colder than absolute zero"));
-                }
-                else
-                {
-                    observer.OnNext(celsius);
-                }
+                observer.OnNext(celsius);
             }
         }
 

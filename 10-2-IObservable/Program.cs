@@ -15,7 +15,7 @@
             //to it. The provider doesn't need to know what the observers do with the updates.
             //.NET has two interfaces for this: IObservable<T> and IObserver<T>.
 
-            WeatherStation station = new WeatherStation();
+            WeatherStation station = new WeatherStation("Rooftop station");
 
             TemperatureDisplay lobby = new TemperatureDisplay("Lobby display");
             TemperatureDisplay phone = new TemperatureDisplay("Phone app");
@@ -34,14 +34,24 @@
             station.Report(24.5);
             Console.WriteLine();
 
-            //A bad reading is sent to observers as an error
-            station.Report(-999);
+            //The rules of IObserver: an observer gets any number of OnNext calls, then at
+            //most one OnError OR one OnCompleted, and nothing after that. Both end the stream.
+
+            //When the station shuts down normally, it calls OnCompleted
+            station.Shutdown();
+            station.Report(25.0); //nobody is listening any more, so nothing is shown
             Console.WriteLine();
 
-            //When the station shuts down it tells its observers there's nothing more coming
-            station.Shutdown();
+            //A second station has a broken sensor. A failure is sent with OnError,
+            //which also ends the stream: the station stops sending to its observers
+            WeatherStation backup = new WeatherStation("Backup station");
+            IDisposable backupSubscription = backup.Subscribe(phone);
+            backup.Report(19.0);
+            backup.Report(-999);
+            backup.Report(20.0); //the stream has ended, so this reading isn't sent
 
             lobbySubscription.Dispose();
+            backupSubscription.Dispose();
         }
     }
 }

@@ -42,7 +42,8 @@
         /// <returns>The string representation of the WritingTool</returns>
         public override string ToString()
         {
-            return $"{GetType().Name} by {Brand}, used {TimesUsed} times";
+            string times = TimesUsed == 1 ? "time" : "times";
+            return $"{GetType().Name} by {Brand}, used {TimesUsed} {times}";
         }
     }
 }

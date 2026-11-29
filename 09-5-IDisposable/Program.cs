@@ -15,9 +15,26 @@
             //that implement IDisposable, which means they have a Dispose method that
             //releases those resources. We should call Dispose as soon as we are done.
 
-            string path = Path.Combine(Path.GetTempPath(), "dispose-demo.txt");
-            File.Delete(path); //start with an empty file (Delete does nothing if it isn't there)
+            //GetTempFileName creates a new, empty file with a unique name in the temp folder
+            string path = Path.GetTempFileName();
 
+            try
+            {
+                RunDemo(path);
+            }
+            finally
+            {
+                //clean up the temp file even if something went wrong
+                File.Delete(path);
+            }
+        }
+
+        /// <summary>
+        /// Writes to a LogFile in each of the ways Dispose can be called
+        /// </summary>
+        /// <param name="path">The file to write to</param>
+        static void RunDemo(string path)
+        {
             /*------------------calling Dispose yourself-------------------*/
             //If an exception happened before Dispose, the file would stay open,
             //so this needs a try/finally to be safe
@@ -69,8 +86,6 @@
             //Everything we wrote ended up in the file
             Console.WriteLine($"Contents of {path}:");
             Console.WriteLine(File.ReadAllText(path));
-
-            File.Delete(path);
         }
 
         /// <summary>
