@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-11-29
+
 ### Added
 
 - `08-8-IEnumerable`: making your own class work with `foreach` and LINQ by implementing `IEnumerable<T>` with `yield return`, and how `yield return` produces values on demand.
