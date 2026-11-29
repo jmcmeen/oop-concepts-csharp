@@ -17,7 +17,7 @@ Each numbered folder is one small project, in the order the course covers them.
 | 03 | Abstraction and class relationships: association, aggregation (has a), composition (owns a), null values, copy constructors |
 | 04 | Inheritance (is a), custom exceptions, `Equals` and `GetHashCode` |
 | 05 | Polymorphism and abstract classes |
-| 06 | Generic methods |
+| 06 | Generic methods and generic classes, with constraints |
 | 07 | Event-driven programming with Windows Forms |
 | 08 | Interfaces: `IComparable`, `IComparer`, `ICloneable`, shallow and deep copies |
 | 09 | Files, binary files, encodings, JSON serialization and `IDisposable` |
