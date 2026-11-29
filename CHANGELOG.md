@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-11-29
+
 ### Added
 
 - MIT license, with credits for the code and images adapted from other projects.
@@ -23,3 +25,4 @@ All notable changes to this project are documented here. The format is based on
 - `01-10-PathOfExecution` was missing from `oop-concepts.sln`.
 - The solution builds without compiler warnings.
 - The README's contact link opens an email instead of a missing page.
+
