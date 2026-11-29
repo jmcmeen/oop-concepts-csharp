@@ -20,14 +20,16 @@ Each numbered folder is one small project, in the order the course covers them.
 | 06 | Generic methods |
 | 07 | Event-driven programming with Windows Forms |
 | 08 | Interfaces: `IComparable`, `IComparer`, `ICloneable`, shallow and deep copies |
-| 09 | Files, binary files, encodings, JSON serialization and `IDisposable` |
-| 10 | `async`/`await` and the observer pattern (`IObservable`) |
+| 09 | Files, binary files, encodings and JSON serialization |
+| 10 | `async`/`await` |
 | 11 | Design patterns: Singleton and Model View Presenter |
 | 12 | Delegates, multicast delegates, lambda expressions and anonymous methods |
 | 13 | LINQ |
 
 `Forms` holds larger Windows Forms apps (a circle calculator, a dice roller, a WAV player and
-more), and `LabUtils` holds shared classes the examples use.
+more), and `LabUtils` holds shared classes the examples use. `05-1-Polymorphism`,
+`05-3-AbstractClasses`, `09-5-IDisposable` and `10-2-IObservable` are placeholders for examples
+still to be written.
 
 ## Getting started
 
@@ -38,7 +40,7 @@ You need the [.NET 10 SDK](https://dotnet.microsoft.com/download). To work in an
 Run any console example from the repository folder:
 
 ```
-dotnet run --project 05-1-Polymorphism
+dotnet run --project 04-3-Shapes
 ```
 
 Or open `oop-concepts.sln` in Visual Studio, right-click a project and choose
@@ -59,7 +61,7 @@ If you have any suggestions for additions or changes, please contact me
 
 ## Releases
 
-Every change merged to `main` is released as a new patch version. See
+Merges to `main` are released as patch versions. See
 [CHANGELOG.md](CHANGELOG.md) and the [releases](https://github.com/jmcmeen/oop-concepts-csharp/releases).
 
 ## License
