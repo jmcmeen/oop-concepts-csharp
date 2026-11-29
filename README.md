@@ -25,6 +25,7 @@ Each numbered folder is one small project, in the order the course covers them.
 | 11 | Design patterns: Singleton and Model View Presenter |
 | 12 | Delegates, multicast delegates, lambda expressions and anonymous methods |
 | 13 | LINQ |
+| 14 | Unit testing with xUnit |
 
 `Forms` holds larger Windows Forms apps (a circle calculator, a dice roller, a WAV player and
 more), and `LabUtils` holds shared classes the examples use.
@@ -46,6 +47,8 @@ Or open `oop-concepts.sln` in Visual Studio, right-click a project and choose
 
 ## Notes
 
+- Run the unit tests with `dotnet test --project 14-1-UnitTesting.Tests`, or with Test Explorer in
+  Visual Studio (Test, Test Explorer, Run All).
 - The Windows Forms examples (`01-2-HelloForms`, `07-1-WinTroll`, `11-2-ModelViewPresenter` and
   everything in `Forms`) target Windows and only run there.
 - To open the class diagram (`.cd`) files in Visual Studio, install the **Class Designer** component

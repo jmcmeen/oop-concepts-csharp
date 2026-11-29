@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- xUnit v3 test projects are small programs that run their own tests -->
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" Version="4.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- the project being tested -->
+    <ProjectReference Include="..\14-1-UnitTesting\14-1-UnitTesting.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- every test file can use xUnit's [Fact], [Theory] and Assert without a using line -->
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+</Project>
