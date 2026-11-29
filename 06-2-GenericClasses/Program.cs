@@ -49,7 +49,8 @@
             }
             Console.WriteLine($"top 3 scores: {scores}");
 
-            //strings can be compared too (alphabetically), so this works
+            //strings can be compared too (alphabetically), so this works. "Highest" for strings
+            //means last in alphabetical order
             TopScores<string> words = new TopScores<string>(2);
             foreach (string w in new[] { "pear", "apple", "zucchini", "mango" })
             {
@@ -57,7 +58,7 @@
             }
             Console.WriteLine($"top 2 words: {words}");
 
-            //Box<int> doesn't implement IComparable, so uncommenting this would not compile
+            //Box<int> doesn't implement IComparable<Box<int>>, so uncommenting this would not compile
             //TopScores<Box<int>> boxes = new TopScores<Box<int>>(2);
         }
     }

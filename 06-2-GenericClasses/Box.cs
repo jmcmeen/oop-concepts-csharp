@@ -25,7 +25,8 @@
         /// <returns>The string representation of the Box</returns>
         public override string ToString()
         {
-            //typeof(T) tells us which type T is for this particular Box
+            //typeof(T) tells us which type T is for this particular Box. It prints .NET's names:
+            //int is C#'s shorthand for System.Int32, and string for System.String
             return $"Box<{typeof(T).Name}> holding {Contents}";
         }
     }

@@ -8,8 +8,8 @@
     /// <typeparam name="T">The type of value to keep; it must be comparable</typeparam>
     internal class TopScores<T> where T : IComparable<T>
     {
-        private List<T> _values = new List<T>();
-        private int _capacity;
+        private readonly List<T> _values = new List<T>();
+        private readonly int _capacity;
 
         /// <summary>
         /// Parameterized constructor
@@ -17,6 +17,11 @@
         /// <param name="capacity">How many of the highest values to keep</param>
         public TopScores(int capacity)
         {
+            if (capacity < 1)
+            {
+                throw new ArgumentOutOfRangeException(nameof(capacity), "must be at least 1");
+            }
+
             _capacity = capacity;
         }
 
