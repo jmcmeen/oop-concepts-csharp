@@ -1,3 +1,8 @@
+// Adapted from Microsoft's SoundPlayer example
+// (https://learn.microsoft.com/en-us/dotnet/api/system.media.soundplayer).
+// MIT License, Copyright (c) Microsoft Corporation. The license text is the
+// same as this repository's LICENSE file.
+
 using System.ComponentModel;
 
 namespace MediaPlayer

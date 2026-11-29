@@ -1,3 +1,7 @@
+// Adapted from Grant Winney's Surviving-WinForms examples
+// (https://github.com/grantwinney/Surviving-WinForms).
+// MIT License, Copyright (c) 2021 Grant. Full license text in Breakfast.cs.
+
 namespace AsyncAwait
 {
     public partial class MainForm : Form
