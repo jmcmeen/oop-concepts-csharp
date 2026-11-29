@@ -6,6 +6,15 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+### Added
+
+- Lessons for `05-1-Polymorphism`, `05-3-AbstractClasses`, `09-5-IDisposable` and `10-2-IObservable`.
+- `12-3-LamdaExpressions` covers lambda expressions, `Func`, `Action` and captured variables, not only expression-bodied methods.
+
+### Changed
+
+- README: a Notes section for the Windows Forms examples and class diagrams.
+
 ## [0.1.0] - 2026-11-29
 
 ### Added
