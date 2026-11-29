@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+### Added
+
+- `06-2-GenericClasses`: writing generic classes (`Box<T>`, `Pair<TFirst, TSecond>`) and constraining a type parameter (`where T : IComparable<T>`).
+
 ## [0.1.1] - 2026-11-29
 
 ### Added
