@@ -19,7 +19,7 @@ Each numbered folder is one small project, in the order the course covers them.
 | 05 | Polymorphism and abstract classes |
 | 06 | Generic methods and generic classes, with constraints |
 | 07 | Event-driven programming with Windows Forms |
-| 08 | Interfaces: `IComparable`, `IComparer`, `ICloneable`, shallow and deep copies |
+| 08 | Interfaces: `IComparable`, `IComparer`, `ICloneable`, shallow and deep copies, `IEnumerable` and `yield return` |
 | 09 | Files, binary files, encodings, JSON serialization and `IDisposable` |
 | 10 | `async`/`await` and the observer pattern (`IObservable`) |
 | 11 | Design patterns: Singleton and Model View Presenter |
