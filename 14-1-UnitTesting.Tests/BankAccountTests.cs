@@ -1,6 +1,4 @@
-﻿using _14_1_UnitTesting;
-
-namespace _14_1_UnitTesting.Tests
+﻿namespace _14_1_UnitTesting.Tests
 {
     /// <summary>
     /// Unit tests for BankAccount. Each method marked [Fact] is one test: xUnit runs it,
@@ -21,7 +19,8 @@ namespace _14_1_UnitTesting.Tests
             //Act
             account.Deposit(50);
 
-            //Assert
+            //Assert: the expected value goes first, then the actual one. If the test fails,
+            //xUnit's message labels them "Expected" and "Actual" in that order
             Assert.Equal(150, account.Balance);
         }
 
@@ -37,6 +36,20 @@ namespace _14_1_UnitTesting.Tests
             account.Withdraw(30);
 
             Assert.Equal(70, account.Balance);
+        }
+
+        /// <summary>
+        /// The boundary: taking out exactly the balance is allowed and leaves 0.
+        /// (If Withdraw refused any amount equal to the balance by mistake, this test would catch it)
+        /// </summary>
+        [Fact]
+        public void Withdraw_EntireBalance_LeavesZero()
+        {
+            BankAccount account = new BankAccount("Ada", 100);
+
+            account.Withdraw(100);
+
+            Assert.Equal(0, account.Balance);
         }
 
         /// <summary>
@@ -71,6 +84,8 @@ namespace _14_1_UnitTesting.Tests
         /// passed in as arguments. One test method checks several cases.
         /// </summary>
         /// <param name="amount">An amount that should be refused</param>
+        //(the amounts are ints because attributes can't hold decimal values; C# converts
+        //them to decimal when they're passed to Deposit)
         [Theory]
         [InlineData(0)]
         [InlineData(-1)]
@@ -80,6 +95,31 @@ namespace _14_1_UnitTesting.Tests
             BankAccount account = new BankAccount("Ada", 100);
 
             Assert.Throws<ArgumentOutOfRangeException>(() => account.Deposit(amount));
+        }
+
+        /// <summary>
+        /// Withdrawing nothing or a negative amount is refused too. Without this check,
+        /// Withdraw(-50) would quietly add 50 to the balance
+        /// </summary>
+        /// <param name="amount">An amount that should be refused</param>
+        [Theory]
+        [InlineData(0)]
+        [InlineData(-50)]
+        public void Withdraw_ZeroOrNegative_Throws(int amount)
+        {
+            BankAccount account = new BankAccount("Ada", 100);
+
+            Assert.Throws<ArgumentOutOfRangeException>(() => account.Withdraw(amount));
+            Assert.Equal(100, account.Balance);
+        }
+
+        /// <summary>
+        /// An account can't open with a negative balance
+        /// </summary>
+        [Fact]
+        public void NewAccount_NegativeOpeningBalance_Throws()
+        {
+            Assert.Throws<ArgumentOutOfRangeException>(() => new BankAccount("Ada", -1));
         }
 
         /// <summary>
@@ -107,6 +147,18 @@ namespace _14_1_UnitTesting.Tests
 
             Assert.Equal(60, from.Balance);
             Assert.Equal(60, to.Balance);
+        }
+
+        /// <summary>
+        /// Transferring to no account at all is refused, and the money stays put
+        /// </summary>
+        [Fact]
+        public void TransferTo_NullAccount_ThrowsAndKeepsTheMoney()
+        {
+            BankAccount from = new BankAccount("Ada", 100);
+
+            Assert.Throws<ArgumentNullException>(() => from.TransferTo(null!, 40));
+            Assert.Equal(100, from.Balance);
         }
 
         /// <summary>

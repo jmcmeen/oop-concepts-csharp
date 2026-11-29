@@ -71,6 +71,9 @@
         /// <param name="amount">How much to move</param>
         public void TransferTo(BankAccount other, decimal amount)
         {
+            //check the other account first, so a bad transfer never takes money out
+            ArgumentNullException.ThrowIfNull(other);
+
             //Withdraw first: if it throws, the other account is never changed
             Withdraw(amount);
             other.Deposit(amount);

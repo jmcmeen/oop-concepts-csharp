@@ -1,6 +1,4 @@
-﻿using _14_1_UnitTesting;
-
-namespace _14_1_UnitTesting.Tests
+﻿namespace _14_1_UnitTesting.Tests
 {
     /// <summary>
     /// Unit tests for GradeCalculator

@@ -15,7 +15,7 @@
             //by eye, you run "dotnet test" and every check passes or fails on its own.
             //This program just shows the classes working; the real lesson is in the
             //14-1-UnitTesting.Tests project next to this one. Run the tests with:
-            //  dotnet test 14-1-UnitTesting.Tests
+            //  dotnet test --project 14-1-UnitTesting.Tests
             //or with Test Explorer in Visual Studio (Test, Test Explorer, Run All).
 
             BankAccount account = new BankAccount("Ada", 100);

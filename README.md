@@ -47,8 +47,8 @@ Or open `oop-concepts.sln` in Visual Studio, right-click a project and choose
 
 ## Notes
 
-- Run the unit tests in `14-1-UnitTesting.Tests` with `dotnet test --solution oop-concepts.sln`, or with
-  Test Explorer in Visual Studio (Test, Test Explorer, Run All).
+- Run the unit tests with `dotnet test --project 14-1-UnitTesting.Tests`, or with Test Explorer in
+  Visual Studio (Test, Test Explorer, Run All).
 - The Windows Forms examples (`01-2-HelloForms`, `07-1-WinTroll`, `11-2-ModelViewPresenter` and
   everything in `Forms`) target Windows and only run there.
 - To open the class diagram (`.cd`) files in Visual Studio, install the **Class Designer** component
