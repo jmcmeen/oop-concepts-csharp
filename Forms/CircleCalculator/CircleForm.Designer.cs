@@ -85,7 +85,6 @@
 
         #endregion
 
-        private Button calculateButton;
         private TextBox radiusTextBox;
         private Label radiusLabel;
         private Label areaLabel;
